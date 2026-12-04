@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MARHABA · Holcim El-Djazaïr</title>
+<meta name="theme-color" content="#0A1828">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MARHABA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<style>
+/* MARHABA launcher: installs the app icon, then opens the Apps Script web app. */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 90% at 50% 0%,#12305a 0%,#0A1828 60%,#060f1b 100%);color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+main{max-width:460px;width:100%;text-align:center;display:grid;gap:18px;justify-items:center}
+img{width:112px;height:112px;border-radius:26px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.ar{font-family:Amiri,serif;font-size:58px;line-height:1;background:linear-gradient(90deg,#8CC647,#00C0EA);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:800 26px Montserrat;margin:0}
+p{margin:0;color:#b9c7d8}
+.line{width:140px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8CC647,#00C0EA)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;background:#94C12E;color:#0A1828;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;width:100%}
+.btn.o{background:transparent;color:#fff;border:1px solid #2b4463}
+.hint{background:#10243A;border:1px solid #23405f;border-radius:14px;padding:14px 16px;text-align:left;font-size:14px;color:#cfdbe8;width:100%}
+.hint b{color:#fff}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="MARHABA">
+  <div class="ar" lang="ar">مرحبا</div>
+  <h1>MARHABA · Holcim El-Djazaïr</h1>
+  <p>Executive visit app · 6–10 December 2026</p>
+  <div class="line"></div>
+  <button class="btn hide" id="install">Install the app</button>
+  <a class="btn o" id="open" href="#">Open MARHABA</a>
+  <div class="hint hide" id="ios"><b>iPhone / iPad:</b> tap the Share button, then <b>Add to Home Screen</b>.</div>
+  <div class="hint hide" id="other"><b>To install:</b> open your browser menu and choose <b>Install app</b> (Chrome, Android), <b>Apps → Install this site as an app</b> (Edge) or <b>Add to Home Screen</b>.</div>
+</main>
+<script>
+{
+// ▼▼ Paste the Apps Script web app link (Deploy → Manage deployments → Web app URL) ▼▼
+const APP_URL = 'PASTE_WEB_APP_URL_HERE';
+const open = document.getElementById('open');
+open.href = APP_URL;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (standalone && /^https:\/\//.test(APP_URL)) setTimeout(() => location.replace(APP_URL), 700);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+let ev = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; document.getElementById('install').classList.remove('hide'); document.getElementById('other').classList.add('hide'); });
+document.getElementById('install').onclick = async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; document.getElementById('install').classList.add('hide'); };
+if (!standalone) {
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.getElementById('ios').classList.remove('hide');
+  else setTimeout(() => { if (!ev) document.getElementById('other').classList.remove('hide'); }, 1500);
+}
+}
+</script>
+</body>
+</html>

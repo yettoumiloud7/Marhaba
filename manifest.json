@@ -1,0 +1,14 @@
+{
+  "name": "MARHABA · Holcim El-Djazaïr",
+  "short_name": "MARHABA",
+  "description": "Executive visit app — Holcim El-Djazaïr, 6–10 December 2026",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A1828",
+  "theme_color": "#0A1828",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
